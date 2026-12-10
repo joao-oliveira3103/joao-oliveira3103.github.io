@@ -800,3 +800,8 @@ nav a.ativo{
 .galeria .galeria-miniaturas figcaption{
     font-size:0.8rem;
 }
+
+/* Imagem em destaque ocupando toda a largura do modal */
+.galeria .imagem-projeto.destaque-largo img{
+    max-width:100%;
+}
