@@ -776,3 +776,27 @@ nav a.ativo{
 /* Skip link (acessibilidade) */
 .skip-link{position:absolute;left:-9999px;top:10px;background:var(--accent);color:var(--accent-contrast);padding:10px 16px;border-radius:8px;z-index:2000;text-decoration:none;font-weight:600}
 .skip-link:focus{left:10px}
+
+/* Imagem em destaque + miniaturas nos modais */
+.galeria .imagem-projeto.destaque img{
+    max-width:420px;
+}
+
+.galeria .galeria-miniaturas{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:15px;
+    align-items:start;
+}
+
+.galeria .galeria-miniaturas .imagem-projeto{
+    margin-bottom:0;
+}
+
+.galeria .galeria-miniaturas img{
+    max-width:100%;
+}
+
+.galeria .galeria-miniaturas figcaption{
+    font-size:0.8rem;
+}
