@@ -1,0 +1,935 @@
+/* ==========================================================================
+   PORTFÓLIO – João Luís Anzolin Oliveira
+   ==========================================================================
+
+   ÍNDICE (use Ctrl+F no número, ex.: "[05]")
+
+   [01] Configurações gerais (fonte, cores, reset, tipografia)
+   [02] Acessibilidade (foco e link "pular para o conteúdo")
+   [03] Header e menu
+   [04] Home (hero)
+   [05] Apresentação (sobre)
+   [06] Formação acadêmica
+   [07] Habilidades
+   [08] Projetos (filtros, carrossel e cards)
+   [09] Modais dos projetos (texto, galeria, imagens e vídeos)
+   [10] Contato (rodapé)
+   [11] Animação ao rolar a página
+   [12] Responsividade (tablet ≤1024px, celular ≤768px, celular pequeno ≤480px)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   [01] CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Paleta de cores: para mudar o visual do site, altere aqui */
+:root{
+    --bg:#121212;              /* fundo principal */
+    --bg-alt:#1a1a1a;          /* fundo das seções alternadas */
+    --surface:#1f1f1f;         /* fundo dos cards */
+    --text:#e5e5e5;            /* texto principal */
+    --text-muted:#a1a1aa;      /* texto secundário / legendas */
+    --border:#2a2a2a;          /* linhas divisórias */
+    --accent:#e63946;          /* vermelho de destaque */
+    --accent-dark:#b3262f;     /* vermelho mais escuro (hover) */
+    --accent-contrast:#ffffff; /* texto sobre fundo vermelho */
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    color:var(--text);
+    background:var(--bg);
+    overflow-x:hidden;
+}
+
+img{
+    max-width:100%;
+}
+
+h1{
+    font-size:3rem;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+section{
+    padding:80px 10%;
+    scroll-margin-top:50px;
+}
+
+.container{
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+}
+
+/* Espaço entre dois blocos seguidos dentro da mesma seção (ex.: Formação e Cursos) */
+.container + .container{
+    margin-top:80px;
+}
+
+
+/* ==========================================================================
+   [02] ACESSIBILIDADE
+   ========================================================================== */
+
+a:focus-visible,
+button:focus-visible{
+    outline:3px solid var(--accent);
+    outline-offset:3px;
+}
+
+/* Link "Pular para o conteúdo principal" (só aparece ao navegar com Tab) */
+.skip-link{
+    position:absolute;
+    left:-9999px;
+    top:10px;
+    background:var(--accent);
+    color:var(--accent-contrast);
+    padding:10px 16px;
+    border-radius:8px;
+    z-index:2000;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.skip-link:focus{
+    left:10px;
+}
+
+
+/* ==========================================================================
+   [03] HEADER E MENU
+   ========================================================================== */
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:var(--bg);
+    box-shadow:0 4px 15px rgba(0,0,0,0.4);
+    z-index:1000;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    list-style:none;
+    padding:20px;
+}
+
+nav a{
+    color:var(--text);
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav a:hover,
+nav a:focus,
+nav a.ativo{
+    color:var(--accent);
+}
+
+/* Botão hambúrguer (só aparece no celular, veja [12]) */
+.menu-hamburguer{
+    display:none;
+    position:absolute;
+    top:18px;
+    right:20px;
+    width:44px;
+    height:44px;
+    border-radius:8px;
+    border:2px solid var(--accent);
+    background:var(--surface);
+    color:var(--accent);
+    font-size:1.2rem;
+    cursor:pointer;
+    align-items:center;
+    justify-content:center;
+}
+
+
+/* ==========================================================================
+   [04] HOME (HERO)
+   ========================================================================== */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 20px;
+}
+
+.hero img{
+    width:200px;
+    height:200px;
+    object-fit:cover;
+    border-radius:50%;
+    border:4px solid var(--accent);
+    margin-bottom:30px;
+}
+
+.hero h1{
+    font-size:3.5rem;
+    margin-bottom:0;
+}
+
+.hero h2{
+    color:var(--accent);
+    margin-top:0;
+}
+
+.hero p{
+    max-width:800px;
+    font-size:1.1rem;
+    margin-bottom:40px;
+    text-align:justify;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+}
+
+.hero-buttons a{
+    background:var(--accent);
+    color:var(--accent-contrast);
+    padding:12px 24px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.hero-buttons a:hover{
+    background:var(--accent-dark);
+    transform:translateY(-2px);
+}
+
+
+/* ==========================================================================
+   [05] APRESENTAÇÃO (SOBRE)
+   ========================================================================== */
+
+#sobre{
+    background:var(--bg-alt);
+}
+
+#sobre h2{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:2.5rem;
+}
+
+.sobre-content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.card-sobre{
+    background:var(--surface);
+    padding:35px;
+    border-radius:16px;
+}
+
+.card-sobre h3{
+    color:var(--accent);
+    margin-bottom:20px;
+}
+
+.card-sobre ul{
+    padding-left:20px;
+}
+
+.card-sobre li{
+    margin-bottom:15px;
+    line-height:1.7;
+}
+
+
+/* ==========================================================================
+   [06] FORMAÇÃO ACADÊMICA
+   ========================================================================== */
+
+#formacao h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:2rem;
+}
+
+.timeline{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.timeline-item{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.ano{
+    width:90px;
+    flex-shrink:0;
+    font-size:1.1rem;
+    font-weight:700;
+    color:var(--accent);
+    text-align:right;
+}
+
+.timeline-card{
+    background:var(--surface);
+    padding:18px 25px;
+    border-radius:12px;
+    flex:1;
+}
+
+.timeline-card p{
+    margin:2px 0;
+    opacity:0.9;
+}
+
+
+/* ==========================================================================
+   [07] HABILIDADES
+   ========================================================================== */
+
+#habilidades{
+    background:var(--bg-alt);
+}
+
+#habilidades h2{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:2.5rem;
+}
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:30px;
+}
+
+.skill-card{
+    background:var(--surface);
+    padding:30px;
+    border-radius:16px;
+}
+
+.skill-card h3{
+    color:var(--accent);
+    margin-bottom:20px;
+}
+
+.skill-card ul{
+    padding-left:20px;
+}
+
+.skill-card li{
+    margin-bottom:10px;
+}
+
+
+/* ==========================================================================
+   [08] PROJETOS (filtros, carrossel e cards)
+   ========================================================================== */
+
+#projetos h2{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:2.5rem;
+}
+
+.carrossel-dica{
+    text-align:center;
+    color:var(--text-muted);
+    font-size:0.95rem;
+    margin-bottom:40px;
+}
+
+/* ---- Filtros por categoria ---- */
+
+.filtros-projetos{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:40px;
+}
+
+.filtro-btn{
+    background:var(--surface);
+    color:var(--text);
+    border:2px solid var(--accent);
+    padding:8px 22px;
+    border-radius:999px;
+    font-family:inherit;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.filtro-btn:hover{
+    background:var(--accent-dark);
+    color:var(--accent-contrast);
+}
+
+.filtro-btn.ativo{
+    background:var(--accent);
+    color:var(--accent-contrast);
+}
+
+/* ---- Carrossel ---- */
+
+.carrossel-projetos{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.projetos-grid{
+    display:flex;
+    flex:1;
+    min-width:0;
+    gap:30px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+    padding:10px calc(100% - 420px) 20px 0;
+    cursor:grab;
+    scrollbar-width:none;
+}
+
+.projetos-grid::-webkit-scrollbar{
+    display:none;
+}
+
+/* Enquanto o usuário arrasta com o mouse */
+.projetos-grid.arrastando{
+    cursor:grabbing;
+    scroll-snap-type:none;
+}
+
+.projetos-grid.arrastando *{
+    user-select:none;
+}
+
+/* Setas */
+.carrossel-seta{
+    flex-shrink:0;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:2px solid var(--accent);
+    background:var(--surface);
+    color:var(--accent);
+    font-size:1.1rem;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:0.3s;
+}
+
+.carrossel-seta:hover{
+    background:var(--accent);
+    color:var(--accent-contrast);
+}
+
+/* Bolinhas de posição */
+.carrossel-dots{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin-top:10px;
+}
+
+.carrossel-dot{
+    position:relative;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    border:none;
+    padding:0;
+    background:var(--border);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* Aumenta a área de toque da bolinha sem mudar o tamanho visual */
+.carrossel-dot::after{
+    content:"";
+    position:absolute;
+    inset:-8px;
+}
+
+.carrossel-dot:hover{
+    background:var(--accent-dark);
+}
+
+.carrossel-dot.ativo{
+    background:var(--accent);
+    transform:scale(1.3);
+}
+
+/* ---- Cards de projeto ---- */
+
+.projeto-card{
+    flex:0 0 420px;
+    scroll-snap-align:center;
+    background:var(--surface);
+    border-radius:16px;
+    padding:25px;
+    transition:0.3s;
+}
+
+.projeto-card[hidden]{
+    display:none; /* usado pelos filtros */
+}
+
+.projeto-card:hover{
+    transform:translateY(-5px);
+}
+
+.projeto-capa{
+    height:200px;
+    border-radius:12px;
+    background:var(--bg);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--accent);
+    margin-bottom:20px;
+}
+
+.projeto-subtitulo{
+    color:var(--accent);
+    margin-bottom:15px;
+}
+
+.projeto-btn{
+    margin-top:20px;
+    background:var(--accent);
+    color:var(--accent-contrast);
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    font-weight:600;
+    font-family:inherit;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.projeto-btn:hover{
+    background:var(--accent-dark);
+    transform:translateY(-2px);
+}
+
+
+/* ==========================================================================
+   [09] MODAIS DOS PROJETOS
+   ========================================================================== */
+
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    z-index:1100;
+    overflow-y:auto;
+}
+
+.modal-content{
+    position:relative;
+    background:var(--surface);
+    width:90%;
+    max-width:800px;
+    margin:40px auto;
+    padding:30px;
+    border-radius:16px;
+}
+
+.modal-header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.modal-header h2{
+    color:var(--accent);
+    margin-bottom:10px;
+}
+
+.fechar{
+    position:absolute;
+    top:10px;
+    right:20px;
+    font-size:2.5rem;
+    line-height:1;
+    color:var(--accent);
+    background:none;
+    border:none;
+    padding:0;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.descricao-projeto{
+    margin-top:30px;
+    line-height:1.8;
+    text-align:justify;
+}
+
+.modal-divider{
+    border:none;
+    height:1px;
+    background:var(--border);
+    margin:30px 0;
+}
+
+/* ---- Links dentro do modal (Instagram, documentos...) ---- */
+
+.link-instagram{
+    margin-top:20px;
+    text-align:center;
+}
+
+.link-instagram a{
+    color:var(--accent);
+    text-decoration:none;
+    font-weight:600;
+}
+
+.link-instagram a:hover{
+    text-decoration:underline;
+}
+
+/* ---- Galeria de imagens e vídeos ---- */
+
+.galeria{
+    display:flex;
+    flex-direction:column;
+    margin-top:30px;
+}
+
+.imagem-projeto{
+    margin-bottom:30px;
+    text-align:center;
+}
+
+.imagem-projeto img{
+    cursor:zoom-in;
+}
+
+.imagem-projeto figcaption{
+    margin-top:8px;
+    color:var(--text-muted);
+    font-size:0.95rem;
+    font-style:italic;
+}
+
+.galeria img{
+    width:100%;
+    max-width:700px;
+    margin:0 auto;
+    display:block;
+    border-radius:12px;
+}
+
+.video-projeto{
+    width:100%;
+    aspect-ratio:16/9;
+    height:auto;
+    display:block;
+    margin:0 auto;
+    border:0;
+}
+
+/* Imagem em destaque (ex.: cartaz) – mude o 420px para ajustar o tamanho */
+.galeria .imagem-projeto.destaque img{
+    max-width:420px;
+}
+
+/* Imagem larga ocupando todo o modal (ex.: print do feed) */
+.galeria .imagem-projeto.destaque-largo img{
+    max-width:100%;
+}
+
+/* Miniaturas lado a lado (ex.: fotos originais) */
+.galeria .galeria-miniaturas{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:15px;
+    align-items:start;
+}
+
+.galeria .galeria-miniaturas .imagem-projeto{
+    margin-bottom:0;
+}
+
+.galeria .galeria-miniaturas img{
+    max-width:100%;
+}
+
+.galeria .galeria-miniaturas figcaption{
+    font-size:0.8rem;
+}
+
+
+/* ==========================================================================
+   [10] CONTATO (RODAPÉ)
+   ========================================================================== */
+
+#contato{
+    padding:50px 10%;
+}
+
+#contato h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.contato-links{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.contato-item{
+    text-decoration:none;
+    color:white;
+    min-width:220px;
+    padding:15px 20px;
+    border-radius:12px;
+    transition:0.3s;
+}
+
+.contato-item:hover{
+    background:var(--surface);
+}
+
+.contato-item h3 i{
+    color:var(--accent);
+    margin-right:8px;
+}
+
+.contato-item p{
+    opacity:0.9;
+}
+
+
+/* ==========================================================================
+   [11] ANIMAÇÃO AO ROLAR A PÁGINA
+   ========================================================================== */
+
+.revelar{
+    opacity:0;
+    transform:translateY(40px);
+    transition:all 1.5s ease;
+}
+
+.revelar.ativo{
+    opacity:1;
+    transform:translateY(0);
+}
+
+
+/* ==========================================================================
+   [12] RESPONSIVIDADE
+   ========================================================================== */
+
+/* ---- Tablet (até 1024px) ---- */
+@media (max-width: 1024px){
+
+    .skills-grid{
+        grid-template-columns:repeat(2, 1fr);
+    }
+
+    .projeto-card{
+        flex:0 0 75%;
+    }
+
+    .projetos-grid{
+        padding:10px 25% 20px 0;
+    }
+
+}
+
+/* ---- Celular (até 768px) ---- */
+@media (max-width: 768px){
+
+    /* Menu hambúrguer */
+    header{
+        min-height:76px;
+    }
+
+    .menu-hamburguer{
+        display:flex;
+    }
+
+    nav ul{
+        flex-direction:column;
+        align-items:center;
+        gap:0;
+        max-height:0;
+        overflow:hidden;
+        padding:0 20px;
+        transition:max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    nav ul.aberto{
+        max-height:460px;
+        padding:76px 20px 20px;
+    }
+
+    nav ul li{
+        width:100%;
+        text-align:center;
+    }
+
+    nav ul li a{
+        display:block;
+        padding:12px 0;
+    }
+
+    section{
+        scroll-margin-top:76px;
+    }
+
+    /* Textos: alinhados à esquerda (justificado fica com buracos em telas estreitas) */
+    .hero p,
+    .descricao-projeto{
+        text-align:left;
+    }
+
+    .hero h1{
+        font-size:2.5rem;
+    }
+
+    /* Grades em uma coluna */
+    .sobre-content,
+    .skills-grid{
+        grid-template-columns:1fr;
+    }
+
+    .timeline-item{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .ano{
+        text-align:left;
+    }
+
+    /* Carrossel */
+    .projeto-card{
+        flex:0 0 88%;
+    }
+
+    .projetos-grid{
+        padding:10px 6% 20px 0;
+    }
+
+    /* Setas ficam sobre a capa do card, sem cobrir o texto */
+    .carrossel-seta{
+        position:absolute;
+        top:145px;
+        transform:translateY(-50%);
+        width:36px;
+        height:36px;
+        font-size:0.85rem;
+        z-index:2;
+    }
+
+    .carrossel-seta-anterior{
+        left:0;
+    }
+
+    .carrossel-seta-proxima{
+        right:0;
+    }
+
+    /* Modal */
+    .modal-content{
+        width:95%;
+        padding:20px;
+    }
+
+}
+
+/* ---- Celular pequeno (até 480px) ---- */
+@media (max-width: 480px){
+
+    section{
+        padding:70px 6%;
+    }
+
+    .card-sobre,
+    .skill-card{
+        padding:22px;
+    }
+
+    .hero h1{
+        font-size:2rem;
+    }
+
+    #sobre h2,
+    #habilidades h2,
+    #projetos h2{
+        font-size:2rem;
+    }
+
+    .projeto-card{
+        padding:18px;
+    }
+
+    .carrossel-seta{
+        top:128px;
+    }
+
+    .modal-header h2{
+        font-size:1.3rem;
+        padding:0 25px;
+    }
+
+    .contato-links{
+        gap:15px;
+    }
+
+    .contato-item{
+        min-width:0;
+        width:100%;
+    }
+
+}
